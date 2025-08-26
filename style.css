@@ -1,0 +1,129 @@
+/* Botão de Ação Flutuante (FAB) */
+#pipedrive-fab {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #008000; /* Verde Pipedrive */
+    color: white;
+    border-radius: 50%;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 999999;
+    cursor: pointer;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease-in-out;
+}
+
+#pipedrive-fab:hover {
+    transform: scale(1.1);
+}
+
+/* Ponto de notificação de status */
+#fab-status-dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background-clip: content-box;
+}
+
+/* Cores do status */
+.status-red { background-color: #dc3545; } /* Não sincronizado */
+.status-green { background-color: #28a745; } /* Sincronizado */
+.status-yellow { background-color: #ffc107; } /* Novas mensagens */
+
+
+/* Painel principal (modal) */
+#pipedrive-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    background-color: #f8f9fa;
+    border: 1px solid #d1d7db;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    z-index: 1000000;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cabeçalho do painel */
+#pipedrive-panel-header {
+    padding: 12px 15px;
+    background-color: #e9eaeb;
+    border-bottom: 1px solid #d1d7db;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#pipedrive-panel-header h3 { margin: 0; font-size: 16px; color: #111b21; }
+#pipedrive-panel-close { background: none; border: none; font-size: 24px; cursor: pointer; color: #667781; }
+#pipedrive-contact-info { font-size: 12px; color: #667781; background-color: #fff; padding: 8px 15px; border-bottom: 1px solid #d1d7db; text-align: center; }
+#pipedrive-contact-info span { font-weight: bold; color: #333; }
+#linked-id-info { font-size: 12px; color: #0056b3; padding: 8px 15px; background-color: #e7f3ff; text-align: center; }
+
+/* Mensagem de última sincronização */
+#last-sync-info {
+    font-size: 11px;
+    color: #667781;
+    padding: 6px 15px;
+    background-color: #f0f2f5;
+    text-align: center;
+    border-top: 1px solid #d1d7db;
+}
+
+#pipedrive-panel-content { padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+.input-group { display: flex; gap: 10px; }
+.input-group input { flex-grow: 1; padding: 9px; border: 1px solid #ccc; border-radius: 5px; }
+.input-group button { padding: 9px 12px; background-color: #5a6acf; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+#pipedrive-sync-button { padding: 12px; background-color: #008000; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 15px; }
+#pipedrive-status { font-size: 13px; font-weight: bold; color: #333; min-height: 18px; text-align: center; }
+.hidden { display: none !important; }
+
+/* ADICIONE ESTES ESTILOS NO FINAL DO ARQUIVO */
+
+.separator {
+    border: none;
+    border-top: 1px solid #d1d7db;
+    margin: 10px 0;
+}
+
+#pipedrive-custom-note {
+    width: 100%;
+    min-height: 80px;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: sans-serif;
+    resize: vertical; /* Permite que o usuário redimensione verticalmente */
+    box-sizing: border-box; /* Garante que padding não afete a largura total */
+}
+
+#pipedrive-send-note-button {
+    padding: 12px;
+    background-color: #5a6acf; /* Um azul para diferenciar do botão principal */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+#pipedrive-send-note-button:hover {
+    opacity: 0.9;
+}

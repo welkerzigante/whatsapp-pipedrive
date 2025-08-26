@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Whatsapp - Pipedrive notes",
+  "version": "1.0",
+  "description": "Sincroniza conversas e anotações do Whatsapp no Pipedrive.",
+  
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.vercel.app/" 
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/"],
+      "js": ["content_script.js"],
+      "css": ["style.css"]
+    }
+  ]
+}
