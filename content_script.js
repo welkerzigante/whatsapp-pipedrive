@@ -96,8 +96,10 @@ async function updatePanelInfo() {
         const contactName = elements.contactNameEl.textContent;
         elements.contactNameDisplay.textContent = contactName;
         
-        const storedData = await chrome.storage.sync.get([contactName, 'syncStatus']);
-        const dealId = storedData[contactName];
+        // Usamos a mesma chave segura para buscar a informação
+        const storageKey = 'dealId_' + contactName;
+        const storedData = await chrome.storage.sync.get([storageKey, 'syncStatus']);
+        const dealId = storedData[storageKey];
         const syncStatus = storedData.syncStatus?.[contactName];
 
         if (dealId) {
@@ -266,7 +268,10 @@ async function saveDealIdForContact() {
         const contactName = document.querySelector(WHATSAPP_CONTACT_NAME_SELECTOR)?.textContent;
         const dealId = document.getElementById('pipedrive-deal-id').value;
         if (contactName && dealId) {
-            await chrome.storage.sync.set({ [contactName]: dealId });
+            // Criamos uma chave segura para evitar o erro de limite de tamanho
+            const storageKey = 'dealId_' + contactName;
+            await chrome.storage.sync.set({ [storageKey]: dealId });
+
             setStatusMessage('ID salvo para este contato!', '#008000');
             updatePanelInfo();
         } else {
